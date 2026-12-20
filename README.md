@@ -18,7 +18,7 @@ AI Agent (Claude Code / Cursor / Gemini CLI)
 
 ## Self-Hosting with Docker (Recommended)
 
-Prebuilt multi-arch (`amd64` / `arm64`) images are published to GitHub Container Registry (`ghcr.io/bossemmanuel-lab/mochi:latest`):
+Prebuilt multi-arch (`amd64` / `arm64`) images are published to Docker Hub (`bossemmanuel/mochi:latest`) and mirrored on GHCR (`ghcr.io/bossemmanuel-lab/mochi:latest`):
 
 ```bash
 export MOCHI_AUTH_SECRET="$(openssl rand -hex 32)"

@@ -1,6 +1,6 @@
 services:
   mochi:
-    image: ghcr.io/bossemmanuel-lab/mochi:latest
+    image: bossemmanuel/mochi:latest
     build: .
     container_name: mochi-studio
     restart: unless-stopped
