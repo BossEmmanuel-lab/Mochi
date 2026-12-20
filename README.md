@@ -1,20 +1,16 @@
-# MOCHI
+<p align="center">
+  <img src="web/public/favicon.svg" alt="MOCHI" width="96" />
+</p>
 
-A **self-hostable, AI-native 2D pixel art & frame-by-frame animation studio** with a built-in **MCP (Model Context Protocol) Virtual Brush API**.
+<h1 align="center">MOCHI</h1>
+
+<p align="center">
+  Self-hosted 2D pixel art &amp; animation studio with an MCP Virtual Brush API for AI agents.
+</p>
+
+---
 
 Instead of generating blurry, inconsistent sprite sheets with an image generator, **MOCHI** lets AI agents (Claude Code, Cursor, Gemini CLI, etc.) hold a real virtual brush—plotting pixels, drawing primitives, filling regions, managing layers, duplicating frames, and animating sprite sheets cleanly while you watch live and edit manually in the browser.
-
-## Architecture
-```text
-AI Agent (Claude Code / Cursor / Gemini CLI)
-        │  MCP over Streamable HTTP (/mcp) or local stdio
-        ▼
-  MOCHI Server (mcp-server/) ──► Auth + TOTP 2FA + Saved Projects (Postgres / PGlite)
-        │  Updates Pixel & Animation Engine (engine/)
-        │  Authenticated WebSocket Sync (state + delta_pixels)
-        ▼
-  MOCHI Web Studio (web/) ──► Watch AI draw live, edit manually, export PNG + JSON
-```
 
 ## Self-Hosting with Docker (Recommended)
 
@@ -59,7 +55,7 @@ npm run build
 MOCHI_AUTH_SECRET="$(openssl rand -hex 32)" npm start
 ```
 
-Open `http://localhost:4173` — the server serves the built studio UI, REST API, authenticated WebSocket hub, and `/mcp` Streamable HTTP endpoint on a single port.
+Open `http://localhost:4173` — the server serves the studio UI, REST API, authenticated WebSocket hub, and `/mcp` Streamable HTTP endpoint on one port.
 
 For frontend hot-reload during development:
 ```bash
@@ -68,7 +64,6 @@ npm run dev:web   # Vite dev server on :5173
 ```
 
 ### Local Stdio MCP Transport
-If you prefer running MOCHI as a local stdio MCP server:
 ```json
 {
   "mcpServers": {
@@ -97,13 +92,3 @@ If you prefer running MOCHI as a local stdio MCP server:
 - `add_frame`, `duplicate_frame`, `delete_frame`, `set_frame_duration`
 - `inspect_frame` (upscaled PNG, contact sheet, or pixel-exact ASCII grid)
 - `export_spritesheet` (deterministic PNG sprite sheet + Aseprite/Godot/Unity JSON metadata)
-
-## Project Structure
-```text
-Mochi/
-├── engine/      # Deterministic pixel grid, pro brush/shape tools, PNG & spritesheet exporter
-├── mcp-server/  # MCP server (Streamable HTTP + stdio), auth/2FA API, WS hub, Postgres/PGlite
-├── web/         # React + HTML5 Canvas pixel studio & animation timeline
-├── Dockerfile
-└── docker-compose.yml
-```
