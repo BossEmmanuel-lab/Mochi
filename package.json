@@ -1,0 +1,18 @@
+{
+  "name": "mochi",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "engine",
+    "mcp-server",
+    "web"
+  ],
+  "scripts": {
+    "build": "npm run build -w @mochi/engine && npm run build -w mochi-mcp-server && npm run build -w mochi-web",
+    "test": "npm test -w @mochi/engine && npm test -w mochi-mcp-server",
+    "start": "node mcp-server/dist/index.js --http",
+    "dev:mcp": "npm run dev -w mochi-mcp-server",
+    "dev:hub": "npm run dev:hub -w mochi-mcp-server",
+    "dev:web": "npm run dev -w mochi-web"
+  }
+}
